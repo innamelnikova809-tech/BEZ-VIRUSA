@@ -1,0 +1,30 @@
+#include <stdio.h>
+
+#define SIZE 8
+
+
+int countValues(const unsigned int arr[], int size)
+{
+    int count = 0;
+    int i;
+    for (i = 0; i < size; i++)
+    {
+        if (arr[i] == 2 || arr[i] == 5 || arr[i] == 7 || arr[i] == 10)
+            count++;
+    }
+    return count;
+}
+
+int main(void)
+{
+    unsigned int arr[SIZE] = {4, 12, 5, 8, 2, 10, 24, 91};
+    int i;
+
+    printf("Masyv: ");
+    for (i = 0; i < SIZE; i++)
+        printf("%u ", arr[i]);
+    printf("\n");
+
+    printf("Kilkist shukanyh elementiv: %d\n", countValues(arr, SIZE));
+    return 0;
+}

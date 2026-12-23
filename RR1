@@ -1,0 +1,32 @@
+#include <stdio.h>
+
+
+double seriesSum(int N)
+{
+    double S = 2.0;
+    int sign = 1;
+    int n;
+    for (n = 1; n <= N; n++)
+    {
+        S += sign * (double)n / (n + 1.0);
+        sign = -sign;
+    }
+    return S;
+}
+
+int main(void)
+{
+    int N, result, c;
+
+    printf("Vvedit N (N >= 1): ");
+    while ((result = scanf("%d", &N)) != 1 || N < 1)
+    {
+        if (result == EOF)
+            return 1;
+        while ((c = getchar()) != '\n' && c != EOF)
+            ;
+        printf("Pomylka.Vvedit tsile N >= 1: ");
+    }
+    printf("S = %.6f\n", seriesSum(N));
+    return 0;
+}
